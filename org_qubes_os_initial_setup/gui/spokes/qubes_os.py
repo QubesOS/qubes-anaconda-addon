@@ -754,6 +754,7 @@ class QubesOsSpoke(FirstbootOnlySpokeMixIn, NormalSpoke):
         self.qubes_data.usbvm = self.choice_usb.get_selected()
         self.qubes_data.usbvm_with_netvm = self.choice_usb_with_netvm.get_selected()
         self.qubes_data.allow_usb_mouse = self.choice_allow_usb_mouse.get_selected()
+        self.qubes_data.allow_usb_keyboard = self.choice_allow_usb_keyboard.get_selected()
 
         self.qubes_data.whonix_vms = self.choice_whonix.get_selected()
         self.qubes_data.whonix_default = self.choice_whonix_updates.get_selected()
