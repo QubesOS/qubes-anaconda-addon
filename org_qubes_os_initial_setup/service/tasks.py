@@ -175,6 +175,15 @@ class ConfigureDom0Task(BaseQubesTask):
         return "Setup up administration VM (dom0)"
 
     def run(self):
+        devices_file = os.path.join(
+            conf.target.system_root, "etc/lvm/devices/system.devices"
+        )
+        lvmdevices_bin = os.path.join(
+            conf.target.system_root, "usr/sbin/lvmdevices"
+        )
+        if not os.path.exists(devices_file) and os.path.exists(lvmdevices_bin):
+            self.run_command(["/usr/sbin/lvmdevices", "--refresh", "--update"])
+
         for service in ["rdisc", "kdump", "libvirt-guests", "salt-minion"]:
             self.run_command(
                 ["systemctl", "disable", "{}.service".format(service)],
