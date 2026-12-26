@@ -709,9 +709,12 @@ class QubesOsSpoke(FirstbootOnlySpokeMixIn, NormalSpoke):
         )
 
         if self.qubes_data.lvm_setup:
-            self.choice_select_pool.create_pool_choice.set_selected(
-                self.qubes_data.create_default_tpool
-            )
+            # set_active(False) has no effect on the active button of a radio
+            # group, activate the other one instead
+            if self.qubes_data.create_default_tpool:
+                self.choice_select_pool.create_pool_choice.set_selected(True)
+            else:
+                self.choice_select_pool.custom_pool_choice.set_selected(True)
             if self.qubes_data.vg_tpool and self.qubes_data.vg_tpool in self.thin_pools:
                 vg, tpool = self.qubes_data.vg_tpool
                 self.choice_pool_list.set_vgroup(vg)
